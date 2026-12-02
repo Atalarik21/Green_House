@@ -13,12 +13,16 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Roboto',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;background-image:radial-gradient(circle at 10% 20%,rgba(123,45,255,.12),transparent 20%),radial-gradient(circle at 90% 80%,rgba(0,247,255,.1),transparent 20%)}
 .container{max-width:1200px;margin:0 auto;padding:2rem}
-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:2rem;border-bottom:1px solid color-mix(in srgb,var(--primary) 30%,transparent);padding-bottom:1rem}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem;border-bottom:1px solid color-mix(in srgb,var(--primary) 30%,transparent);padding-bottom:1rem}
 .logo{font-family:'Orbitron',sans-serif;font-size:1.8rem;font-weight:700;background:linear-gradient(90deg,var(--primary),var(--secondary));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hr{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.who{font-size:.8rem;opacity:.8}
+.hr{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.who{font-size:.8rem;opacity:.85;font-family:'Orbitron',sans-serif}
 .time{font-family:'Orbitron',sans-serif;font-size:1.3rem;color:var(--primary)}
 .pill{font-family:'Orbitron',sans-serif;font-size:.8rem;padding:.5rem 1rem;border-radius:20px;border:1px solid var(--primary);background:none;color:var(--primary);cursor:pointer}
-.pill:disabled{opacity:.4}.theme-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--primary);background:var(--card);color:var(--primary);cursor:pointer}
+.pill:disabled{opacity:.4;cursor:not-allowed}.theme-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--primary);background:var(--card);color:var(--primary);cursor:pointer}
+.nav{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem}
+.nav button{font-family:'Orbitron',sans-serif;font-size:.8rem;padding:.65rem 1.4rem;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 30%,transparent);background:var(--card);color:var(--text);cursor:pointer}
+.nav button.act{border-color:var(--primary);color:var(--primary);box-shadow:var(--glow)}
+.tabp{display:none}.tabp.act{display:block}
 .status{text-align:center;padding:1rem;border-radius:10px;margin-bottom:1.2rem;font-family:'Orbitron',sans-serif;border:1px solid}
 .status.connected{border-color:var(--primary);color:var(--primary)}.status.disconnected{border-color:var(--secondary);color:var(--secondary)}.status.connecting{border-color:var(--accent);color:var(--accent)}
 .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin-bottom:1.5rem;font-family:'Orbitron',sans-serif}
@@ -28,6 +32,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:1rem;fl
 .panel{background:linear-gradient(145deg,var(--p1),var(--p2));border-radius:15px;padding:1.8rem;box-shadow:var(--shadow);border:1px solid color-mix(in srgb,var(--primary) 15%,transparent);margin-bottom:1.5rem}
 .ptitle{font-family:'Orbitron',sans-serif;font-size:1.2rem;margin-bottom:1.4rem;color:var(--primary);text-transform:uppercase;display:flex;gap:.6rem;align-items:center;justify-content:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.5rem}
 .sc{background:var(--card);border-radius:15px;padding:1.6rem;text-align:center;border:1px solid color-mix(in srgb,var(--primary) 15%,transparent);position:relative;overflow:hidden}
 .sc::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--primary),var(--secondary))}
 .sc.bad::before{background:var(--secondary)}.sc.bad .big{opacity:.35}
@@ -35,27 +40,55 @@ header{display:flex;justify-content:space-between;align-items:center;gap:1rem;fl
 .big{font-family:'Orbitron',sans-serif;font-size:2.6rem}.big small{font-size:1rem;opacity:.7;margin-left:.3rem}
 .badge{display:inline-block;margin-top:.9rem;font-family:'Orbitron',sans-serif;font-size:.75rem;padding:.35rem 1rem;border-radius:20px;border:1px solid var(--ok);color:var(--ok)}
 .sc.bad .badge{border-color:var(--secondary);color:var(--secondary);animation:bl 1s infinite}@keyframes bl{50%{opacity:.4}}
-.q{margin-top:.5rem;font-size:.8rem;opacity:.75}
+.q{margin-top:.5rem;font-size:.8rem;opacity:.75}.sp{margin-top:.4rem;font-size:.75rem;color:var(--primary)}
+.seg{display:inline-flex;border:1px solid var(--primary);border-radius:12px;overflow:hidden}
+.seg button{font-family:'Orbitron',sans-serif;font-size:.85rem;padding:.7rem 1.6rem;border:0;background:none;color:var(--primary);cursor:pointer}
+.seg button.act{background:var(--primary);color:var(--bg)}.seg button:disabled{opacity:.5;cursor:not-allowed}
+.modebar{display:flex;flex-direction:column;align-items:center;gap:.9rem;margin-bottom:1.5rem;text-align:center}
+.astate{font-family:'Orbitron',sans-serif;font-size:.85rem;color:var(--text);opacity:.9}
+.pump .lamp{width:64px;height:64px;border-radius:50%;margin:0 auto .8rem;border:3px solid color-mix(in srgb,var(--text) 30%,transparent);display:grid;place-items:center;font-size:1.6rem;color:color-mix(in srgb,var(--text) 45%,transparent)}
+.pump.run .lamp{border-color:var(--ok);color:var(--ok);box-shadow:0 0 18px var(--ok)}.pump.run .lamp i{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.pump .pst{font-family:'Orbitron',sans-serif;font-size:1.1rem}.pump.run .pst{color:var(--ok)}
+.btnrow{display:none;gap:.6rem;justify-content:center;margin-top:1rem}
+.btn{font-family:'Orbitron',sans-serif;font-size:.75rem;padding:.6rem 1.1rem;border-radius:10px;border:1px solid var(--ok);background:none;color:var(--ok);cursor:pointer}
+.btn.off{border-color:var(--secondary);color:var(--secondary)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.note{margin-top:1rem;font-size:.75rem;opacity:.65}
+.f{display:grid;gap:4px;font-size:.8rem;margin-bottom:.8rem;text-align:left}
+.f input,.f select{width:100%;font:inherit;font-size:16px;padding:.55rem .7rem;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 35%,transparent);background:var(--card);color:var(--text)}
+.f input:disabled,.f select:disabled{opacity:.55}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.chk{display:flex;align-items:center;gap:.5rem;font-family:'Orbitron',sans-serif;font-size:.8rem;margin-bottom:1rem;color:var(--primary)}
+.chk input{width:18px;height:18px}
+.savebar{display:flex;justify-content:center;margin-top:1.2rem}
+.ro{display:none;text-align:center;font-size:.8rem;margin-bottom:1rem;padding:.6rem;border:1px dashed var(--accent);border-radius:10px;color:var(--accent)}
 .chartbox{background:var(--card);border-radius:12px;padding:1rem;margin-bottom:1rem}.ct{font-family:'Orbitron',sans-serif;font-size:.85rem;color:var(--primary);margin-bottom:.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem}.ct span:last-child{font-family:'Roboto';font-size:.72rem;color:var(--text);opacity:.7}.cw{height:190px;position:relative}
 table{width:100%;border-collapse:collapse;font-size:.82rem}th,td{padding:.45rem .6rem;text-align:left;border-bottom:1px solid color-mix(in srgb,var(--text) 12%,transparent)}th{color:var(--primary);font-family:'Orbitron',sans-serif;font-size:.72rem}.tw{overflow-x:auto}
+.hbar{display:flex;justify-content:flex-end;margin-bottom:.8rem}
 .notification{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--p2);border:1px solid var(--primary);padding:1rem;border-radius:10px;box-shadow:var(--shadow);transform:translateX(200%);transition:transform .3s;z-index:2000;max-width:340px}.notification.show{transform:none}
 footer{text-align:center;margin-top:2rem;font-size:.85rem;opacity:.6}
 #gate{position:fixed;inset:0;z-index:1500;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:1rem}
 #gate form{width:min(94vw,380px);background:linear-gradient(145deg,var(--p1),var(--p2));border:1px solid var(--primary);border-radius:16px;padding:1.8rem;box-shadow:var(--shadow)}
 #gate h2{font-family:'Orbitron',sans-serif;color:var(--primary);margin-bottom:.4rem;text-align:center}#gate p{font-size:.8rem;opacity:.7;text-align:center;margin-bottom:1.2rem}
 #gate label{display:grid;gap:4px;font-size:.85rem;margin-bottom:.9rem}
-#gate input{width:100%;font:inherit;font-size:16px;padding:.65rem .8rem;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 35%,transparent);background:var(--card);color:var(--text)}
+#gate input,#gate select{width:100%;font:inherit;font-size:16px;padding:.65rem .8rem;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 35%,transparent);background:var(--card);color:var(--text)}
+#gate select option{background:var(--bg);color:var(--text)}
 .pw{position:relative}.pw input{padding-right:2.8rem}.eye{position:absolute;right:.3rem;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--text);opacity:.7;cursor:pointer;padding:.5rem .7rem}
 #err{color:var(--secondary);min-height:1.3em;font-size:.85rem;margin-bottom:.6rem}
 #app{display:none}body.in #app{display:block}body.in #gate{display:none}
-@media(max-width:768px){.container{padding:1rem}.logo{font-size:1.1rem}.big{font-size:2rem}}
+@media(max-width:768px){.container{padding:1rem}.logo{font-size:1.1rem}.big{font-size:2rem}.f2{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 
 <div id="gate"><form id="lf">
-  <h2><i class="fas fa-droplet"></i> SMART WATER</h2><p>Dashboard terkunci. Masukkan akun untuk membuka.</p>
-  <label>Username<input id="lu" autocomplete="username" required></label>
+  <h2><i class="fas fa-droplet"></i> SMART WATER</h2><p>Dashboard terkunci. Pilih akun lalu masukkan password.</p>
+  <label>Pengguna
+    <select id="lu">
+      <option value="Admin">Admin — akses penuh</option>
+      <option value="Operator1">Operator1 — kontrol &amp; lihat</option>
+      <option value="Operator2">Operator2 — kontrol &amp; lihat</option>
+      <option value="Viewer">Viewer — hanya baca</option>
+    </select></label>
   <label>Password<span class="pw"><input id="lp" type="password" autocomplete="current-password" required><button type="button" class="eye" id="eye" aria-label="Tampilkan password"><i class="fas fa-eye"></i></button></span></label>
   <div id="err" role="alert"></div>
   <button class="pill" id="go" style="width:100%">MASUK</button>
@@ -69,41 +102,91 @@ footer{text-align:center;margin-top:2rem;font-size:.85rem;opacity:.6}
       <button class="pill" id="out">KELUAR</button><button class="theme-btn" id="th" aria-label="Ganti tema"><i class="fas fa-sun"></i></button></div>
   </header>
 
+  <nav class="nav">
+    <button data-t="home" class="act"><i class="fas fa-house"></i> HOME</button>
+    <button data-t="trend"><i class="fas fa-chart-line"></i> TREND</button>
+    <button data-t="hist"><i class="fas fa-clock-rotate-left"></i> HISTORY</button>
+    <button data-t="reg" id="tab-reg"><i class="fas fa-table"></i> MODBUS</button>
+  </nav>
+
   <div class="status connecting" id="cs"><i class="fas fa-circle-notch fa-spin"></i> MENGHUBUNGKAN KE MQTT...</div>
-  <div class="chips">
-    <div class="chip" id="c-dev"><span class="l">STATUS ESP32</span><span class="v">MENUNGGU...</span></div>
-    <div class="chip" id="c-wifi"><span class="l">SINYAL WIFI</span><span class="v">-</span></div>
-    <div class="chip" id="c-hmi"><span class="l">RS485 / HMI WEINTEK</span><span class="v">-</span></div>
-    <div class="chip"><span class="l">UPTIME ESP32</span><span class="v" id="up">-</span></div>
-  </div>
 
-  <div class="panel"><div class="ptitle"><i class="fas fa-gauge-high"></i> DATA REAL-TIME SENSOR</div>
-    <div class="grid">
-      <div class="sc bad" id="k-t"><div class="ic"><i class="fas fa-temperature-half"></i></div><div class="nm">Suhu Air</div><div class="big"><span id="v-t">--</span><small>°C</small></div><div class="q" id="q-t">DS18B20</div><span class="badge" id="b-t">PUTUS</span></div>
-      <div class="sc bad" id="k-d"><div class="ic"><i class="fas fa-flask"></i></div><div class="nm">TDS</div><div class="big"><span id="v-d">--</span><small>ppm</small></div><div class="q" id="q-d">TDS Meter V1.0</div><span class="badge" id="b-d">PUTUS</span></div>
-      <div class="sc bad" id="k-p"><div class="ic"><i class="fas fa-vial"></i></div><div class="nm">pH Air</div><div class="big"><span id="v-p">--</span><small>pH</small></div><div class="q" id="q-p">PH-4502C</div><span class="badge" id="b-p">PUTUS</span></div>
-    </div></div>
+  <!-- ========== HOME ========== -->
+  <section class="tabp act" id="p-home">
+    <div class="chips">
+      <div class="chip" id="c-dev"><span class="l">STATUS ESP32</span><span class="v">MENUNGGU...</span></div>
+      <div class="chip" id="c-wifi"><span class="l">SINYAL WIFI</span><span class="v">-</span></div>
+      <div class="chip" id="c-hmi"><span class="l">RS485 / HMI WEINTEK</span><span class="v">-</span></div>
+      <div class="chip"><span class="l">UPTIME ESP32</span><span class="v" id="up">-</span></div>
+    </div>
 
-  <div class="panel"><div class="ptitle"><i class="fas fa-chart-line"></i> TREND (SESI INI)</div>
-    <div class="chartbox"><div class="ct"><span>Suhu (°C)</span><span id="s-t"></span></div><div class="cw"><canvas id="ch-t"></canvas></div></div>
-    <div class="chartbox"><div class="ct"><span>TDS (ppm)</span><span id="s-d"></span></div><div class="cw"><canvas id="ch-d"></canvas></div></div>
-    <div class="chartbox"><div class="ct"><span>pH</span><span id="s-p"></span></div><div class="cw"><canvas id="ch-p"></canvas></div></div>
-  </div>
+    <div class="panel"><div class="ptitle"><i class="fas fa-gauge-high"></i> DATA REAL-TIME SENSOR</div>
+      <div class="grid">
+        <div class="sc bad" id="k-t"><div class="ic"><i class="fas fa-temperature-half"></i></div><div class="nm">Suhu Air</div><div class="big"><span id="v-t">--</span><small>°C</small></div><div class="q">DS18B20</div><span class="badge" id="b-t">PUTUS</span></div>
+        <div class="sc bad" id="k-d"><div class="ic"><i class="fas fa-flask"></i></div><div class="nm">TDS</div><div class="big"><span id="v-d">--</span><small>ppm</small></div><div class="q" id="q-d">TDS Meter V1.0</div><div class="sp" id="sp-d"></div><span class="badge" id="b-d">PUTUS</span></div>
+        <div class="sc bad" id="k-p"><div class="ic"><i class="fas fa-vial"></i></div><div class="nm">pH Air</div><div class="big"><span id="v-p">--</span><small>pH</small></div><div class="q" id="q-p">PH-4502C</div><div class="sp" id="sp-p"></div><span class="badge" id="b-p">PUTUS</span></div>
+      </div></div>
 
-  <div class="panel"><div class="ptitle"><i class="fas fa-table"></i> PETA REGISTER MODBUS (HMI)</div>
-    <div class="tw"><table><tr><th>ALAMAT</th><th>ISI</th><th>FORMAT</th><th>NILAI SAAT INI</th></tr>
-    <tr><td>0</td><td>Suhu</td><td>int16 ÷100</td><td id="r0">-</td></tr>
-    <tr><td>1</td><td>TDS (ppm)</td><td>uint16</td><td id="r1">-</td></tr>
-    <tr><td>2</td><td>pH</td><td>uint16 ÷100</td><td id="r2">-</td></tr>
-    <tr><td>3 / 4 / 5</td><td>Status sensor suhu / TDS / pH</td><td>1=OK, 0=PUTUS</td><td id="r3">-</td></tr>
-    <tr><td>6 / 7</td><td>Status WiFi / MQTT</td><td>1=OK, 0=PUTUS</td><td id="r6">-</td></tr>
-    <tr><td>8</td><td>Heartbeat</td><td>+1 per detik</td><td>-</td></tr>
-    <tr><td>9</td><td>Jumlah sensor putus</td><td>0..3</td><td id="r9">-</td></tr>
-    <tr><td>10 / 11</td><td>Tegangan TDS / pH (mV)</td><td>uint16</td><td id="r10">-</td></tr>
-    <tr><td>12</td><td>Uptime (detik)</td><td>uint16</td><td>-</td></tr>
-    <tr><td>13</td><td>Bitmask alarm</td><td>b0 suhu,b1 TDS,b2 pH,b3 WiFi,b4 MQTT</td><td id="r13">-</td></tr></table></div>
-    <p style="font-size:.75rem;opacity:.7;margin-top:.8rem">Slave ID 1 · 9600 8N1 · Function 03/04 · tetap terkirim ke HMI walau WiFi/MQTT putus.</p>
-  </div>
+    <div class="panel"><div class="ptitle"><i class="fas fa-faucet-drip"></i> KONTROL POMPA</div>
+      <div class="ro" id="ro"><i class="fas fa-eye"></i> Akun ini hanya dapat melihat. Kontrol dan pengaturan dinonaktifkan.</div>
+      <div class="modebar">
+        <div class="seg"><button class="opctl" id="m-auto">AUTO</button><button class="opctl" id="m-man">MANUAL</button></div>
+        <div class="astate" id="as">-</div>
+      </div>
+      <div class="two">
+        <div class="sc pump" id="pc0"><div class="nm">Pompa 1</div><div class="lamp"><i class="fas fa-fan"></i></div><div class="pst" id="ps0">MATI</div>
+          <div class="btnrow" id="pbx0"><button class="btn" data-p="1:1">NYALAKAN</button><button class="btn off" data-p="1:0">MATIKAN</button></div><div class="note" id="pn0">Mengikuti setpoint</div></div>
+        <div class="sc pump" id="pc1"><div class="nm">Pompa 2 (pendorong)</div><div class="lamp"><i class="fas fa-fan"></i></div><div class="pst" id="ps1">MATI</div>
+          <div class="btnrow" id="pbx1"><button class="btn" data-p="2:1">NYALAKAN</button><button class="btn off" data-p="2:0">MATIKAN</button></div><div class="note" id="pn1">Mengikuti setpoint</div></div>
+      </div></div>
+
+    <div class="panel"><div class="ptitle"><i class="fas fa-sliders"></i> SETPOINT OTOMATIS</div>
+      <div class="two">
+        <div class="sc"><div class="nm">TDS</div>
+          <label class="chk"><input type="checkbox" id="t-en" class="opctl"> Aktifkan kontrol TDS</label>
+          <label class="f">Pompa 1 menyala jika TDS<select id="t-dir" class="opctl"><option value="0">di bawah setpoint</option><option value="1">di atas setpoint</option></select></label>
+          <div class="f2"><label class="f">Setpoint (ppm)<input type="number" id="t-sp" min="0" max="5000" step="1" class="opctl"></label><label class="f">Histeresis (ppm)<input type="number" id="t-h" min="0" max="1000" step="1" class="opctl"></label></div></div>
+        <div class="sc"><div class="nm">pH</div>
+          <label class="chk"><input type="checkbox" id="p-en" class="opctl"> Aktifkan kontrol pH</label>
+          <label class="f">Pompa 1 menyala jika pH<select id="p-dir" class="opctl"><option value="0">di bawah setpoint</option><option value="1">di atas setpoint</option></select></label>
+          <div class="f2"><label class="f">Setpoint (pH)<input type="number" id="p-sp" min="0" max="14" step="0.01" class="opctl"></label><label class="f">Histeresis (pH)<input type="number" id="p-h" min="0" max="5" step="0.01" class="opctl"></label></div></div>
+      </div>
+      <div class="sc" style="margin-top:1.5rem"><div class="nm">Logika &amp; waktu</div>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem">
+          <label class="f">Kondisi jika TDS &amp; pH aktif<select id="lg" class="opctl"><option value="0">DAN (keduanya terpenuhi)</option><option value="1">ATAU (salah satu)</option></select></label>
+          <label class="f">Pompa 2 menyusul setelah (menit)<input type="number" id="dl" min="0" max="240" step="1" class="opctl"></label>
+          <label class="f">Batas aman pompa jalan (menit)<input type="number" id="mx" min="1" max="720" step="1" class="opctl"></label>
+        </div>
+        <div class="note">Pompa 1 menyala saat kondisi terpenuhi. Jika setpoint belum tercapai setelah waktu di atas, Pompa 2 ikut menyala sebagai pendorong. Sensor putus atau melewati batas aman → semua pompa dimatikan.</div></div>
+      <div class="savebar"><button class="pill opctl" id="save"><i class="fas fa-floppy-disk"></i> SIMPAN SETPOINT</button></div>
+    </div>
+  </section>
+
+  <!-- ========== TREND ========== -->
+  <section class="tabp" id="p-trend">
+    <div class="panel"><div class="ptitle"><i class="fas fa-chart-line"></i> TREND (SESI INI)</div>
+      <div class="chartbox"><div class="ct"><span>Suhu (°C)</span><span id="s-t"></span></div><div class="cw"><canvas id="ch-t"></canvas></div></div>
+      <div class="chartbox"><div class="ct"><span>TDS (ppm)</span><span id="s-d"></span></div><div class="cw"><canvas id="ch-d"></canvas></div></div>
+      <div class="chartbox"><div class="ct"><span>pH</span><span id="s-p"></span></div><div class="cw"><canvas id="ch-p"></canvas></div></div>
+    </div>
+  </section>
+
+  <!-- ========== HISTORY ========== -->
+  <section class="tabp" id="p-hist">
+    <div class="panel"><div class="ptitle"><i class="fas fa-clock-rotate-left"></i> RIWAYAT AKTIVITAS</div>
+      <div class="hbar"><button class="pill" id="hr"><i class="fas fa-rotate"></i> MUAT ULANG</button></div>
+      <div class="tw"><table><thead><tr><th>WAKTU</th><th>PENGGUNA</th><th>KEJADIAN</th></tr></thead><tbody id="hb"><tr><td colspan="3">Memuat…</td></tr></tbody></table></div>
+      <p class="note">Mencakup login/logout, kontrol pompa, pergantian mode, perubahan parameter, aksi otomatis, dan status sensor. Terbaru di atas.</p>
+    </div>
+  </section>
+
+  <!-- ========== MODBUS (ADMIN) ========== -->
+  <section class="tabp" id="p-reg">
+    <div class="panel"><div class="ptitle"><i class="fas fa-table"></i> PETA REGISTER MODBUS (HMI)</div>
+      <div class="tw"><table><thead><tr><th>ALAMAT</th><th>ISI</th><th>FORMAT</th><th>NILAI RAW</th><th>NILAI TERBACA</th></tr></thead><tbody id="rb"></tbody></table></div>
+      <p class="note">Slave ID 1 · 9600 8N1 · Function 03/04 · tetap terkirim ke HMI walau WiFi/MQTT putus.</p>
+    </div>
+  </section>
   <footer>Smart Water Monitoring · ESP32 + Modbus RTU</footer>
 </div></div>
 
@@ -113,15 +196,17 @@ footer{text-align:center;margin-top:2rem;font-size:.85rem;opacity:.6}
 <script>
 const C={host:'3c745a388bec4b4fa3def162b723c4a4.s1.eu.hivemq.cloud',port:8884,user:'Ata_IOT',pass:'Atalarik21'};
 const P='esp32wm/';   // harus sama dengan PREFIX di firmware
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const enc=new TextEncoder(),hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
 const cid=hex(crypto.getRandomValues(new Uint8Array(8)));
-let sess=null,q=Promise.resolve(),connected=false,lastData=0,devStatus=null,prev=[1,1,1],lastPt=0;const waiters={};
+const ROLE=['','VIEWER','OPERATOR','ADMIN'];
+let sess=null,q=Promise.resolve(),connected=false,lastData=0,devStatus=null,prev=[1,1,1],lastPt=0,cv=-1,saving=false,tab='home';const waiters={};
+const isOp=()=>sess&&sess.role>=2;
 
 function toast(m){$('#ntm').textContent=m;$('#nt').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('#nt').classList.remove('show'),4000)}
-function setTheme(t){document.documentElement.dataset.theme=t;$('#th').innerHTML=t==='dark'?'<i class="fas fa-sun"></i>':'<i class="fas fa-moon"></i>';try{localStorage.setItem('theme',t)}catch(e){}if(window.charts&&charts.t)buildCharts()}
-let sv=null;try{sv=localStorage.getItem('theme')}catch(e){}
-setTheme(sv||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
+function setTheme(t){document.documentElement.dataset.theme=t;$('#th').innerHTML=t==='dark'?'<i class="fas fa-sun"></i>':'<i class="fas fa-moon"></i>';try{localStorage.setItem('theme',t)}catch(e){}if(charts.t)buildCharts()}
+let sv=null,lastUser=null;try{sv=localStorage.getItem('theme');lastUser=localStorage.getItem('lastUser')}catch(e){}
+if(lastUser&&[...$('#lu').options].some(o=>o.value===lastUser))$('#lu').value=lastUser;
 $('#th').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 setInterval(()=>{$('#clock').textContent=new Date().toLocaleTimeString('id-ID',{hour12:false})},1000);
 $('#eye').onclick=()=>{const i=$('#lp'),s=i.type==='password';i.type=s?'text':'password';$('#eye').innerHTML=s?'<i class="fas fa-eye-slash"></i>':'<i class="fas fa-eye"></i>'};
@@ -137,11 +222,12 @@ const client=new Paho.MQTT.Client(C.host,C.port,'web_'+cid);
 client.onConnectionLost=()=>{connected=false;setConn('disconnected');setTimeout(connect,5000)};
 client.onMessageArrived=msg=>{const t=msg.destinationName.slice(P.length),m=msg.payloadString;
  if(t==='status'){devStatus=m==='online';devChip()}
- else if(t==='auth/chal/'+cid||t==='auth/res/'+cid){if(waiters[t])waiters[t](m);else if(t.startsWith('auth/res')&&m==='deny')kickOut('Sesi berakhir. Login lagi.')}
- else if(t==='data/'+cid&&sess){try{onData(JSON.parse(m))}catch(e){}}};
+ else if(t==='auth/chal/'+cid||t==='auth/res/'+cid){if(waiters[t])waiters[t](m);else if(m==='deny')kickOut('Sesi berakhir. Login lagi.');else if(m.startsWith('err:'))toast(m.slice(4))}
+ else if(t==='data/'+cid&&sess){try{onData(JSON.parse(m))}catch(e){}}
+ else if(t==='hist/'+cid&&sess){showHist(m)}};
 function connect(){setConn('connecting');
  client.connect({useSSL:true,keepAliveInterval:30,timeout:10,userName:C.user,password:C.pass,
-  onSuccess:()=>{connected=true;setConn('connected');client.subscribe(P+'status');client.subscribe(P+'auth/chal/'+cid);client.subscribe(P+'auth/res/'+cid);if(sess)client.subscribe(P+'data/'+cid)},
+  onSuccess:()=>{connected=true;setConn('connected');client.subscribe(P+'status');client.subscribe(P+'auth/chal/'+cid);client.subscribe(P+'auth/res/'+cid);if(sess){client.subscribe(P+'data/'+cid);client.subscribe(P+'hist/'+cid)}},
   onFailure:()=>{connected=false;setConn('disconnected');setTimeout(connect,5000)}})}
 function rawPub(sub,pl){const m=new Paho.MQTT.Message(pl);m.destinationName=P+sub;client.send(m)}
 
@@ -155,18 +241,41 @@ async function doLogin(u,p){
  const H=await sha256b('esp32wm|'+u+'|'+p),nc=hex(crypto.getRandomValues(new Uint8Array(16)));
  const r=waitFor('auth/res/'+cid,8000);rawPub('auth/proof',cid+':'+nc+':'+hex(await hmacRaw(H,'P|'+cid+'|'+ns+'|'+nc)));
  const res=await r;if(!res.startsWith('ok:'))throw new Error(res.replace('fail:',''));
+ const [,name,role]=res.split(':');
  const K=await hmacRaw(H,'K|'+cid+'|'+ns+'|'+nc);
- sess={key:await crypto.subtle.importKey('raw',K,{name:'HMAC',hash:'SHA-256'},false,['sign']),ctr:0,user:res.slice(3)}}
+ sess={key:await crypto.subtle.importKey('raw',K,{name:'HMAC',hash:'SHA-256'},false,['sign']),ctr:0,user:name,role:+role||1}}
 function sendCmd(sub,pl){if(!sess||!connected)return;const s=sess;
  q=q.then(async()=>{const n=++s.ctr,base=cid+'|'+n+'|'+sub+'|'+pl;rawPub('cmd',base+'|'+hex(new Uint8Array(await crypto.subtle.sign('HMAC',s.key,enc.encode(base)))))}).catch(()=>{})}
 $('#lf').onsubmit=async e=>{e.preventDefault();const b=$('#go');b.disabled=true;$('#err').textContent='';
- try{if(!connected)throw new Error('Belum terhubung ke broker');await doLogin($('#lu').value.trim(),$('#lp').value);
-  $('#lp').value='';document.body.classList.add('in');$('#who').textContent=sess.user;client.subscribe(P+'data/'+cid);buildCharts();sendCmd('ping','');startPing()}
- catch(err){const m=err.message;$('#err').textContent=m==='timeout'?'ESP32 tidak merespons (offline?)':m==='salah'?'Username atau password salah':m==='terkunci'?'Terlalu banyak percobaan. Coba lagi 1 menit.':m==='kedaluwarsa'?'Permintaan kedaluwarsa, coba lagi':m}
+ try{if(!connected)throw new Error('Belum terhubung ke broker');await doLogin($('#lu').value,$('#lp').value);
+  try{localStorage.setItem('lastUser',sess.user)}catch(x){}
+  $('#lp').value='';document.body.classList.add('in');applyRole();client.subscribe(P+'data/'+cid);client.subscribe(P+'hist/'+cid);buildCharts();buildReg();setTab('home');sendCmd('ping','');startPing()}
+ catch(err){const m=err.message;$('#err').textContent=m==='timeout'?'ESP32 tidak merespons (offline?)':m==='salah'?'Password salah':m==='terkunci'?'Terlalu banyak percobaan. Coba lagi 1 menit.':m==='kedaluwarsa'?'Permintaan kedaluwarsa, coba lagi':m}
  b.disabled=false};
-let pingT=null;function startPing(){clearInterval(pingT);pingT=setInterval(()=>sendCmd('ping',''),10000)}
-function kickOut(msg){if(!sess)return;sess=null;clearInterval(pingT);try{client.unsubscribe(P+'data/'+cid)}catch(e){}document.body.classList.remove('in');$('#err').textContent=msg||'';lastData=0;resetUI()}
+let pingT=null;function startPing(){clearInterval(pingT);pingT=setInterval(()=>{sendCmd('ping','');if(tab==='hist')sendCmd('hist','')},10000)}
+function kickOut(msg){if(!sess)return;sess=null;cv=-1;clearInterval(pingT);try{client.unsubscribe(P+'data/'+cid);client.unsubscribe(P+'hist/'+cid)}catch(e){}document.body.classList.remove('in');$('#err').textContent=msg||'';lastData=0;resetUI()}
 $('#out').onclick=()=>{sendCmd('logout','');q=q.then(()=>kickOut('Anda telah keluar.'))};
+
+// ----- hak akses & menu -----
+function applyRole(){const r=sess.role;$('#who').textContent=sess.user+' · '+ROLE[r];
+ $('#tab-reg').style.display=r>=3?'':'none';$$('.opctl').forEach(e=>e.disabled=r<2);$('#ro').style.display=r<2?'block':'none'}
+function setTab(t){if(t==='reg'&&sess.role<3)t='home';tab=t;
+ $$('.nav button').forEach(b=>b.classList.toggle('act',b.dataset.t===t));$$('.tabp').forEach(p=>p.classList.toggle('act',p.id==='p-'+t));
+ if(t==='hist')sendCmd('hist','');if(t==='trend')Object.values(charts).forEach(c=>c.resize())}
+$$('.nav button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+$('#hr').onclick=()=>sendCmd('hist','');
+
+// ----- kontrol pompa & setpoint -----
+$('#m-auto').onclick=()=>sendCmd('mode','1');$('#m-man').onclick=()=>sendCmd('mode','0');
+$$('[data-p]').forEach(b=>b.onclick=()=>sendCmd('pump',b.dataset.p));
+$('#save').onclick=()=>{const v=id=>$(id).value;
+ const pl=[$('#t-en').checked?1:0,v('#t-sp')||0,v('#t-dir'),v('#t-h')||0,$('#p-en').checked?1:0,v('#p-sp')||0,v('#p-dir'),v('#p-h')||0,v('#lg'),v('#dl')||0,v('#mx')||30].join(',');
+ saving=true;sendCmd('set',pl);toast('Setpoint dikirim…')};
+function fillCfg(c){$('#t-en').checked=!!c[0];$('#t-sp').value=c[1];$('#t-dir').value=c[2];$('#t-h').value=c[3];
+ $('#p-en').checked=!!c[4];$('#p-sp').value=c[5];$('#p-dir').value=c[6];$('#p-h').value=c[7];$('#lg').value=c[8];$('#dl').value=c[9];$('#mx').value=c[10]}
+const AS=['Setpoint tercapai · pompa standby','Pompa 1 menyala','Pompa 1 + 2 menyala (pendorong)','Sensor putus · pompa dimatikan demi keamanan','TIMEOUT · melewati batas aman, pompa dimatikan','Mode manual'];
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function spText(en,dir,sp,u,d){return en?'Setpoint: pompa ON bila '+(dir?'> ':'< ')+sp.toFixed(d)+u:'Setpoint: nonaktif'}
 
 // ----- tampilan -----
 function devChip(){const alive=lastData&&Date.now()-lastData<8000,c=$('#c-dev');c.className='chip '+(alive?'on':'off');c.querySelector('.v').textContent=alive?'ONLINE':(devStatus===false?'OFFLINE':'TIDAK ADA DATA')}
@@ -182,25 +291,46 @@ function onData(o){lastData=Date.now();devChip();const st=o.st;
  const w=$('#c-wifi');w.className='chip on';w.querySelector('.v').textContent=o.rssi+' dBm';
  const h=$('#c-hmi');h.className='chip '+(o.hmi?'on':'off');h.querySelector('.v').textContent=o.hmi?'HMI MEMBACA DATA':'HMI TIDAK TERDETEKSI';
  const u=o.up,d=Math.floor(u/86400),hh=Math.floor(u%86400/3600),mm=Math.floor(u%3600/60);$('#up').textContent=(d?d+'h ':'')+hh+'j '+mm+'m';
- $('#r0').textContent=Math.round(o.temp*100);$('#r1').textContent=Math.round(o.tds);$('#r2').textContent=Math.round(o.ph*100);
- $('#r3').textContent=st.join(' / ');$('#r6').textContent='1 / '+(connected?1:0);$('#r9').textContent=st.filter(x=>!x).length;
- $('#r10').textContent=Math.round(o.tdsmv)+' / '+Math.round(o.phmv);$('#r13').textContent=(st[0]?0:1)|(st[1]?0:2)|(st[2]?0:4);
+ const c=o.cfg;
+ $('#sp-d').textContent=spText(c[0],c[2],c[1],' ppm',0);$('#sp-p').textContent=spText(c[4],c[6],c[5],' pH',2);
+ // pompa
+ const am=o.auto===1;$('#m-auto').classList.toggle('act',am);$('#m-man').classList.toggle('act',!am);
+ [0,1].forEach(i=>{const on=o.p[i]===1;$('#pc'+i).classList.toggle('run',on);$('#ps'+i).textContent=on?'MENYALA':'MATI';
+  $('#pbx'+i).style.display=(!am&&isOp())?'flex':'none';$('#pn'+i).style.display=am?'block':'none'});
+ let t=AS[o.as]||'-';if(am&&o.as===1&&c[9]>0)t+=' · Pompa 2 menyusul dalam '+mmss(Math.max(0,c[9]*60-o.el));$('#as').textContent=t;
+ if(o.cv!==cv){if(saving&&cv!==-1)toast('Setpoint tersimpan');saving=false;cv=o.cv;fillCfg(c)}
+ if(o.reg)updReg(o);
  if(Date.now()-lastPt>5000){lastPt=Date.now();addPt(o)}}
 
+// ----- history -----
+function showHist(m){const tb=$('#hb');tb.textContent='';const L=m.split('\n').filter(Boolean).reverse();
+ if(!L.length){tb.innerHTML='<tr><td colspan="3">Belum ada riwayat.</td></tr>';return}
+ L.forEach(l=>{const [t,u,...r]=l.split('|'),tr=document.createElement('tr');
+  [+t>0?new Date(t*1000).toLocaleString('id-ID',{hour12:false}):'(jam belum sinkron)',u,r.join('|')].forEach(x=>{const td=document.createElement('td');td.textContent=x;tr.appendChild(td)});tb.appendChild(tr)})}
+
+// ----- register modbus (admin) -----
+const RG=[['Suhu','int16 ÷100'],['TDS (ppm)','uint16'],['pH','uint16 ÷100'],['Status sensor suhu','1=OK, 0=PUTUS'],['Status sensor TDS','1=OK, 0=PUTUS'],['Status sensor pH','1=OK, 0=PUTUS'],['Status WiFi','1=OK, 0=PUTUS'],['Status MQTT','1=OK, 0=PUTUS'],['Heartbeat','+1 per detik'],['Jumlah sensor putus','0..3'],['Tegangan TDS (mV)','uint16'],['Tegangan pH di pin ADC (mV)','uint16'],['Uptime (detik)','uint16'],['Bitmask alarm','b0 suhu, b1 TDS, b2 pH, b3 WiFi, b4 MQTT'],['Status pompa','b0 Pompa1, b1 Pompa2, b2 AUTO'],['Kode status auto','0 standby, 1 P1, 2 P1+P2, 3 sensor putus, 4 timeout, 5 manual']];
+function buildReg(){const tb=$('#rb');tb.textContent='';RG.forEach((r,i)=>{const tr=document.createElement('tr');
+ [i,r[0],r[1]].forEach(x=>{const td=document.createElement('td');td.textContent=x;tr.appendChild(td)});
+ ['rr'+i,'rv'+i].forEach(id=>{const td=document.createElement('td');td.id=id;td.textContent='-';tr.appendChild(td)});tb.appendChild(tr)})}
+function updReg(o){o.reg.forEach((v,i)=>{const s=i===0&&v>32767?v-65536:v;$('#rr'+i).textContent=s;
+ $('#rv'+i).textContent=i===0?(s/100).toFixed(2)+' °C':i===2?(v/100).toFixed(2)+' pH':i===1?v+' ppm':(i===10||i===11)?v+' mV':i===14?'P1='+(v&1)+' P2='+((v>>1)&1)+' AUTO='+((v>>2)&1):i===13?'0b'+v.toString(2).padStart(5,'0'):'='+v})}
+
 // ----- chart -----
-window.charts={};const data={l:[],t:[],d:[],p:[]};
+let charts={};const data={l:[],t:[],d:[],p:[]};
 function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
 function buildCharts(){if(typeof Chart==='undefined')return;Object.values(charts).forEach(c=>c.destroy());charts={};const g=css('--text')+'22',tk=css('--text')+'aa';
  [['t','ch-t',css('--secondary')],['d','ch-d',css('--primary')],['p','ch-p',css('--accent')]].forEach(([k,id,c])=>{
   charts[k]=new Chart($('#'+id),{type:'line',data:{labels:data.l.slice(),datasets:[{data:data[k].slice(),borderColor:c,backgroundColor:c+'22',fill:true,tension:.3,pointRadius:0,borderWidth:2}]},
   options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:tk,maxTicksLimit:7},grid:{color:g}},y:{ticks:{color:tk},grid:{color:g}}}}})})}
-function addPt(o){const n=new Date(),l=n.toLocaleTimeString('id-ID',{hour12:false});
+function addPt(o){const l=new Date().toLocaleTimeString('id-ID',{hour12:false});
  data.l.push(l);data.t.push(o.st[0]?o.temp:null);data.d.push(o.st[1]?o.tds:null);data.p.push(o.st[2]?o.ph:null);
  if(data.l.length>360)Object.values(data).forEach(a=>a.shift());
  [['t','s-t','°C'],['d','s-d','ppm'],['p','s-p','']].forEach(([k,id,u])=>{const c=charts[k],a=data[k].filter(x=>x!==null);
   if(c){c.data.labels=data.l.slice();c.data.datasets[0].data=data[k].slice();c.update()}
   $('#'+id).textContent=a.length?'min '+Math.min(...a).toFixed(1)+u+' · maks '+Math.max(...a).toFixed(1)+u+' · rata² '+(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1)+u:'Belum ada data'})}
 
+setTheme(sv||'dark');
 connect();
 </script>
 </body>
