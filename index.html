@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Atamation IOT</title>
+<title>Atamation IoT</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -13,9 +13,11 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Roboto',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;background-image:radial-gradient(circle at 10% 20%,rgba(123,45,255,.12),transparent 20%),radial-gradient(circle at 90% 80%,rgba(0,247,255,.1),transparent 20%)}
 .container{max-width:1200px;margin:0 auto;padding:2rem}
-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem;border-bottom:1px solid color-mix(in srgb,var(--primary) 30%,transparent);padding-bottom:1rem}
-.logo{font-family:'Orbitron',sans-serif;font-size:1.8rem;font-weight:700;background:linear-gradient(90deg,var(--primary),var(--secondary));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hr{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.who{font-size:.8rem;opacity:.85;font-family:'Orbitron',sans-serif}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo out" "who tools";align-items:center;gap:.8rem 1rem;margin-bottom:1.5rem;border-bottom:1px solid color-mix(in srgb,var(--primary) 30%,transparent);padding-bottom:1rem}
+.logo{grid-area:logo;font-family:'Orbitron',sans-serif;font-size:1.8rem;font-weight:700;line-height:1.2;background:linear-gradient(90deg,var(--primary),var(--secondary));-webkit-background-clip:text;background-clip:text;color:transparent}
+#out{grid-area:out;justify-self:end}
+.who{grid-area:who;min-width:0;font-size:.8rem;opacity:.85;font-family:'Orbitron',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{grid-area:tools;justify-self:end;display:flex;align-items:center;gap:.8rem}
 .time{font-family:'Orbitron',sans-serif;font-size:1.3rem;color:var(--primary)}
 .pill{font-family:'Orbitron',sans-serif;font-size:.8rem;padding:.5rem 1rem;border-radius:20px;border:1px solid var(--primary);background:none;color:var(--primary);cursor:pointer}
 .pill:disabled{opacity:.4;cursor:not-allowed}.theme-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--primary);background:var(--card);color:var(--primary);cursor:pointer}
@@ -75,13 +77,13 @@ footer{text-align:center;margin-top:2rem;font-size:.85rem;opacity:.6}
 .pw{position:relative}.pw input{padding-right:2.8rem}.eye{position:absolute;right:.3rem;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--text);opacity:.7;cursor:pointer;padding:.5rem .7rem}
 #err{color:var(--secondary);min-height:1.3em;font-size:.85rem;margin-bottom:.6rem}
 #app{display:none}body.in #app{display:block}body.in #gate{display:none}
-@media(max-width:768px){.container{padding:1rem}.logo{font-size:1.1rem}.big{font-size:2rem}.f2{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){.container{padding:1rem}.logo{font-size:1.05rem}.time{font-size:1.05rem}.who{font-size:.7rem}.pill{padding:.45rem .85rem}.theme-btn{width:38px;height:38px}.big{font-size:2rem}.f2{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 
 <div id="gate"><form id="lf">
-  <h2><i class="fas fa-droplet"></i> SMART WATER</h2><p>Dashboard terkunci. Pilih akun lalu masukkan password.</p>
+  <h2><i class="fas fa-droplet"></i> Green House</h2><p>Dashboard terkunci. Pilih akun lalu masukkan password.</p>
   <label>Pengguna
     <select id="lu">
       <option value="Admin">Admin</option>
@@ -97,9 +99,10 @@ footer{text-align:center;margin-top:2rem;font-size:.85rem;opacity:.6}
 
 <div id="app"><div class="container">
   <header>
-    <div class="logo">Green House Monitoring</div>
-    <div class="hr"><div class="who" id="who"></div><div class="time" id="clock">00:00:00</div>
-      <button class="pill" id="out">KELUAR</button><button class="theme-btn" id="th" aria-label="Ganti tema"><i class="fas fa-sun"></i></button></div>
+    <div class="logo">GREEN HOUSE MONITORING</div>
+    <button class="pill" id="out">KELUAR</button>
+    <div class="who" id="who"></div>
+    <div class="tools"><div class="time" id="clock">00:00:00</div><button class="theme-btn" id="th" aria-label="Ganti tema"><i class="fas fa-sun"></i></button></div>
   </header>
 
   <nav class="nav">
@@ -199,7 +202,7 @@ const P='esp32wm/';   // harus sama dengan PREFIX di firmware
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const enc=new TextEncoder(),hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
 const cid=hex(crypto.getRandomValues(new Uint8Array(8)));
-const ROLE=['','VIEWER','OPERATOR','ADMIN'];
+const ROLE=['','GUEST','OWNER','ADMIN'];
 let sess=null,q=Promise.resolve(),connected=false,lastData=0,devStatus=null,prev=[1,1,1],lastPt=0,cv=-1,saving=false,tab='home';const waiters={};
 const isOp=()=>sess&&sess.role>=2;
 
@@ -297,10 +300,10 @@ function onData(o){lastData=Date.now();devChip();const st=o.st;
  const am=o.auto===1;$('#m-auto').classList.toggle('act',am);$('#m-man').classList.toggle('act',!am);
  [0,1].forEach(i=>{const on=o.p[i]===1;$('#pc'+i).classList.toggle('run',on);$('#ps'+i).textContent=on?'MENYALA':'MATI';
   $('#pbx'+i).style.display=(!am&&isOp())?'flex':'none';$('#pn'+i).style.display=am?'block':'none'});
- let t=AS[o.as]||'-';if(am&&o.as===1&&c[9]>0)t+=' · Pompa 2 menyusul dalam '+mmss(Math.max(0,c[9]*60-o.el));$('#as').textContent=t;
+ let t=AS[o.as]||'-';if(am&&o.as===1&&c[9]>0)t+=' · Pompa 2 menyusul dalam '+mmss(Math.max(0,c[9]*60-o.el));if(o.fb)t+=' · ⚠ Pompa '+((o.fb&1)?'1 ':'')+((o.fb&2)?'2 ':'')+'tidak sesuai perintah';$('#as').textContent=t;
  if(o.cv!==cv){if(saving&&cv!==-1)toast('Setpoint tersimpan');saving=false;cv=o.cv;fillCfg(c)}
  if(o.reg)updReg(o);
- if(Date.now()-lastPt>5000){lastPt=Date.now();addPt(o)}}
+ if(Date.now()-lastPt>1000){lastPt=Date.now();addPt(o)}}
 
 // ----- history -----
 function showHist(m){const tb=$('#hb');tb.textContent='';const L=m.split('\n').filter(Boolean).reverse();
@@ -325,7 +328,7 @@ function buildCharts(){if(typeof Chart==='undefined')return;Object.values(charts
   options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:tk,maxTicksLimit:7},grid:{color:g}},y:{ticks:{color:tk},grid:{color:g}}}}})})}
 function addPt(o){const l=new Date().toLocaleTimeString('id-ID',{hour12:false});
  data.l.push(l);data.t.push(o.st[0]?o.temp:null);data.d.push(o.st[1]?o.tds:null);data.p.push(o.st[2]?o.ph:null);
- if(data.l.length>360)Object.values(data).forEach(a=>a.shift());
+ if(data.l.length>1800)Object.values(data).forEach(a=>a.shift());
  [['t','s-t','°C'],['d','s-d','ppm'],['p','s-p','']].forEach(([k,id,u])=>{const c=charts[k],a=data[k].filter(x=>x!==null);
   if(c){c.data.labels=data.l.slice();c.data.datasets[0].data=data[k].slice();c.update()}
   $('#'+id).textContent=a.length?'min '+Math.min(...a).toFixed(1)+u+' · maks '+Math.max(...a).toFixed(1)+u+' · rata² '+(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1)+u:'Belum ada data'})}
